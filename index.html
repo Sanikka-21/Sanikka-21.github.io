@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Name – Portfolio</title>
+<style>
+:root{--bg:#faf8f5;--card:#fff;--ink:#1c1b19;--mute:#6b675f;--line:#e6e1d8;--acc:#d9622b;--acc2:#fbe9df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151412;--card:#1f1d1a;--ink:#f1ede6;--mute:#a09a8f;--line:#33302b;--acc:#f08a55;--acc2:#3a2418}}
+:root[data-theme="dark"]{--bg:#151412;--card:#1f1d1a;--ink:#f1ede6;--mute:#a09a8f;--line:#33302b;--acc:#f08a55;--acc2:#3a2418}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5;display:flex;gap:18px;padding:12px 20px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--mute);text-decoration:none;font-size:14px}nav a:hover{color:var(--acc)}
+main{max-width:900px;margin:0 auto;padding:0 20px 120px}
+section{padding:54px 0 10px}
+h1{font-size:clamp(34px,7vw,56px);line-height:1.1;margin:50px 0 12px;letter-spacing:-.02em}
+h2{font-size:26px;margin:0 0 20px;letter-spacing:-.01em}h2::after{content:"";display:block;width:36px;height:3px;background:var(--acc);margin-top:8px;border-radius:2px}
+.lead{font-size:19px;color:var(--mute);max-width:620px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:15px;margin:6px 8px 0 0}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:99px;padding:3px 11px;font-size:13px;margin:8px 6px 0 0;font-weight:500}
+.bar{margin:0 0 14px}.bar div:first-child{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.track{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.fill{height:100%;background:var(--acc);border-radius:6px}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:22px}
+.tl .it{position:relative;margin-bottom:24px}.tl .it::before{content:"";position:absolute;left:-30px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.tl .yr{font-size:13px;color:var(--acc);font-weight:600}.tl h3{margin:2px 0;font-size:17px}.tl p{margin:0;color:var(--mute);font-size:15px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:30px}
+.tl .it p{max-width:680px}
+#certs{margin-top:4px}
+/* chatbot */
+#fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:var(--acc);color:#fff;border:0;font-size:26px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:20}
+#chat{position:fixed;right:18px;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(370px,calc(100vw - 36px));height:min(520px,calc(100% - 140px));background:var(--card);border:1px solid var(--line);border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.28);z-index:20}
+#chat.open{display:flex}
+.ch{background:var(--acc);color:#fff;padding:12px 16px;font-weight:600}.ch small{display:block;font-weight:400;opacity:.9}
+#msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:85%;padding:9px 13px;border-radius:14px;font-size:14.5px;white-space:pre-line;line-height:1.5}
+.m.bot{background:var(--acc2);color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px}
+.m.me{background:var(--acc);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+#chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+#chips button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:4px 11px;font-size:13px;cursor:pointer}
+#chips button:hover{border-color:var(--acc);color:var(--acc)}
+#f{display:flex;border-top:1px solid var(--line)}
+#q{flex:1;border:0;padding:13px;background:transparent;color:var(--ink);font-size:15px;outline:none}
+#f button{border:0;background:transparent;color:var(--acc);font-weight:700;padding:0 16px;cursor:pointer;font-size:15px}
+</style>
+</head>
+<body>
+<nav>
+<a href="#about">About</a><a href="#strengths">Strengths</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#leadership">Leadership</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+</nav>
+<main>
+<header>
+<h1 id="hName"></h1>
+<p class="lead" id="hTag"></p>
+<a class="btn" href="Sanika_Algude_CV.pdf" download>⬇ Download resume</a>
+<a class="btn alt" href="#projects">See my work</a>
+<button class="btn alt" onclick="openChat()">Ask my AI assistant</button>
+</header>
+<section id="about"><h2>About me</h2><p id="aboutTxt"></p><div id="facts"></div></section>
+<section id="strengths"><h2>Strengths &amp; what I bring</h2><div class="grid" id="strGrid"></div></section>
+<section id="skills"><h2>Skills</h2><div class="grid" id="skillGrid"></div></section>
+<section id="experience"><h2>Experience</h2><div class="tl" id="expTl"></div></section>
+<section id="projects"><h2>Projects</h2><div class="grid" id="projGrid"></div></section>
+<section id="education"><h2>Education &amp; certifications</h2><div class="tl" id="eduTl"></div><div class="card"><h3>Certifications</h3><div id="certs"></div></div></section>
+<section id="leadership"><h2>Leadership &amp; activities</h2><div class="grid" id="leadGrid"></div></section>
+<section id="journey"><h2>My journey</h2><div class="tl" id="jTl"></div></section>
+<section id="contact"><h2>Let’s talk</h2><p id="cTxt"></p><div id="cLinks"></div></section>
+</main>
+<footer id="foot"></footer>
+
+<button id="fab" onclick="openChat()" aria-label="Chat">💬</button>
+<div id="chat"><div class="ch" id="chHead"></div><div id="msgs"></div><div id="chips"></div>
+<div id="f"><input id="q" placeholder="Ask anything about me…" autocomplete="off"><button onclick="send()">Send</button></div></div>
+
+<script>
+/* ============ EDIT THIS: all your info lives here. The page AND the chatbot read from it. ============ */
+const P = {
+  name: "Sanika Algude", first: "Sanika",
+  role: "Software Tester",
+  tagline: "I test AI-based web applications and, with a full-stack background in React and Node.js, I debug issues alongside developers.",
+  location: "Mumbai, India",
+  about: "I’m a Software Tester with hands-on experience testing AI-based web applications at Arcitech AI, backed by a B.Tech in Computer Science and Engineering (Cloud Computing). I design test cases, run regression and usability testing, and track bugs, and because I have built full-stack apps in React and Node.js, I can debug issues together with developers instead of just reporting them.",
+  facts: ["B.Tech CSE (Cloud Computing)", "500+ bugs found as an intern", "15+ modules owned", "Ex-President, Techno Smart Campus Club"],
+  strengths: [
+    ["Quality mindset", "I found 500+ bugs during my internship by testing carefully and documenting results clearly."],
+    ["Tester who can code", "My React and Node.js background lets me debug issues alongside developers."],
+    ["Ownership", "I grew from intern to owning module-level testing, which led to a full-time offer."],
+    ["Leadership", "I led a team of 200+ members and organised 6 events and workshops for 500+ participants."],
+    ["Cloud & data skills", "AWS certified through AWS Academy, with Python, SQL, Pandas and Power BI for analysis."],
+    ["Collaboration", "I verify fixes with developers and re-test after every change to keep releases clean."]
+  ],
+  skills: [
+    ["Testing", ["Manual Testing", "Functional Testing", "Regression Testing", "Test Case Design", "Bug Tracking", "Usability Testing"]],
+    ["Tools", ["Zoho Projects", "GitHub", "VS Code", "MySQL"]],
+    ["Programming", ["Python", "Java", "JavaScript", "SQL"]],
+    ["Web & Cloud", ["React", "Node.js", "MongoDB", "AWS", "Docker", "Kubernetes"]],
+    ["Data & Analytics", ["Power BI", "Advanced Excel", "Pandas", "NumPy", "Matplotlib"]]
+  ],
+  experience: [
+    ["Aug 2026 – Present", "Software Tester · Arcitech AI, Mumbai", "Own end-to-end manual and functional testing of AI-based web applications across 15+ modules, executing test cases per release and logging defects in Zoho Projects. Run regression and usability testing after every fix, working with developers to debug issues and cut defects reaching production."],
+    ["Jan 2026 – Jul 2026", "Software Tester Intern · Arcitech AI, Mumbai", "Executed manual and functional test cases on AI-based web app modules, identifying 500+ bugs and documenting results. Reported and verified fixes with the development team, then progressed to owning module-level testing, leading to a full-time offer."],
+    ["Jun 2025 – Nov 2025", "Developer Intern · Erfinden Technologies, Pune", "Built the full React frontend of Digital Herbal Garden (responsive UI, plant search, remedy sections, AI chatbot) and the Node.js backend with MongoDB Atlas for plant data, registrations, chatbot interactions and feedback."]
+  ],
+  projects: [
+    ["Secure Cloud Storage for Farm Data", "Secure farm-data storage on AWS S3, Cognito and API Gateway with IAM role-based access control, plus a React + Amplify dashboard for file upload, preview and download.", ["AWS Cognito", "S3", "API Gateway", "IAM", "Amplify", "React", "Tailwind CSS"]],
+    ["Sales Performance Data Analysis Dashboard", "Dashboards tracking monthly growth and regional performance to support business decisions.", ["Python", "Pandas", "NumPy", "Matplotlib", "Excel"]],
+    ["Digital Herbal Garden", "Web platform showcasing medicinal plants and home remedies with search, images and detailed plant information. Includes an AI chatbot and a doctor contact section. Built during my internship at Erfinden Technologies.", ["React", "Node.js", "MongoDB Atlas"]]
+  ],
+  education: [
+    ["2023 – 2026", "B.Tech, Computer Science and Engineering (Cloud Computing)", "MIT Art, Design and Technology University, Pune · 8.24 CGPA"],
+    ["2020 – 2023", "Diploma", "Rajgad Dnyanpeeth Technical Campus, Pune · 86.63%"],
+    ["2020", "Secondary (SSC)", "Jijamata English Medium School, Bhor · 88.60%"]
+  ],
+  certs: ["AWS Academy Graduate: Cloud Foundations", "AWS Academy Graduate: Cloud Operations", "AWS Academy Graduate: Data Engineering", "Cisco Networking Academy: Data Analytics Essentials", "Deloitte Australia Data Analytics Job Simulation (Forage)"],
+  leadership: [
+    ["President, Techno Smart Campus Club", "Sep 2024 – Sep 2025 · MIT-ADT University. Led a team of 200+ members and organised 6 events and workshops with 500+ participants."],
+    ["Volunteer, Smart India Hackathon 2024", "MIT-ADT University. Supported event coordination and participant management; received a Certificate of Appreciation."],
+    ["Discipline Committee Member", "7th Convocation Ceremony, MIT-ADT University."]
+  ],
+  journey: [
+    ["2020", "The start", "Finished SSC with 88.60% and chose the technical path with a diploma."],
+    ["2023", "Into computer science", "Completed my diploma with 86.63% and joined B.Tech CSE (Cloud Computing) at MIT-ADT, Pune."],
+    ["2024 – 2025", "Leading and learning", "Became President of the Techno Smart Campus Club, volunteered at Smart India Hackathon 2024 and earned AWS and Cisco certifications."],
+    ["2025", "First industry experience", "Joined Erfinden Technologies as a Developer Intern and built the React and Node.js Digital Herbal Garden."],
+    ["2026", "Finding my calling in testing", "Joined Arcitech AI as a Software Tester Intern, found 500+ bugs and earned a full-time offer, starting as Software Tester in August 2026."],
+    ["Today", "Growing as a tester", "Owning module-level testing of AI web apps and bridging the gap between testing and development."]
+  ],
+  availability: "Open to conversations about software testing and QA roles, and to collaboration on projects.",
+  email: "sanikaalgude24@gmail.com",
+  /* Paste your real URLs between the quotes. Empty ones stay hidden. */
+  links: [["GitHub", ""], ["LinkedIn", ""], ["Salesforce Trailblazer", ""]]
+};
+/* ====================================================================================================== */
+
+const $ = id => document.getElementById(id);
+const chipsHtml = a => a.map(t => `<span class="tag">${t}</span>`).join("");
+document.title = P.name + " – Portfolio";
+$("hName").textContent = "Hi, I’m " + P.name + ".";
+$("hTag").textContent = P.role + ". " + P.tagline;
+$("aboutTxt").textContent = P.about;
+$("facts").innerHTML = chipsHtml([P.location, ...P.facts]);
+$("strGrid").innerHTML = P.strengths.map(s => `<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+$("skillGrid").innerHTML = P.skills.map(s => `<div class="card"><h3>${s[0]}</h3>${chipsHtml(s[1])}</div>`).join("");
+$("projGrid").innerHTML = P.projects.map(p => `<div class="card"><h3>${p[0]}</h3><p>${p[1]}</p>${chipsHtml(p[2])}</div>`).join("");
+$("leadGrid").innerHTML = P.leadership.map(s => `<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+$("certs").innerHTML = chipsHtml(P.certs);
+const tl = a => a.map(e => `<div class="it"><div class="yr">${e[0]}</div><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join("");
+$("expTl").innerHTML = tl(P.experience);
+$("eduTl").innerHTML = tl(P.education);
+$("jTl").innerHTML = tl(P.journey);
+const liveLinks = P.links.filter(l => l[1]);
+$("cTxt").textContent = P.availability + " You can email me at " + P.email + ".";
+$("cLinks").innerHTML = `<a class="btn" href="mailto:${P.email}">Email me</a><a class="btn alt" href="Sanika_Algude_CV.pdf" download>⬇ Download resume</a>` + liveLinks.map(l => `<a class="btn alt" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("");
+$("foot").textContent = "© " + new Date().getFullYear() + " " + P.name;
+
+/* ---------- chatbot (runs in the browser, answers come from P) ---------- */
+const list = a => a.map(x => "• " + x).join("\n");
+const INTENTS = [
+  {k:["hi","hello","hey","namaste"], a:() => `Hi! I’m ${P.first}’s assistant. Ask me about her skills, experience, projects, education or how to get in touch.`},
+  {k:["who","about","yourself","introduce","tell me about","background","summary"], a:() => `${P.name} is a ${P.role} based in ${P.location}. ${P.about}`},
+  {k:["strength","good at","best at","qualit","trait","bring","why hire","why should","hire"], a:() => `${P.first}’s strengths:\n` + list(P.strengths.map(s => s[0] + ": " + s[1])) + `\n\n${P.availability}`},
+  {k:["skill","tech","stack","language","tools","framework","testing","ability","capable"], a:() => `Skills:\n` + list(P.skills.map(s => s[0] + ": " + s[1].join(", ")))},
+  {k:["experience","intern","arcitech","erfinden","company","role","employ","worked"], a:() => `Experience:\n` + list(P.experience.map(e => e[0] + " – " + e[1] + ". " + e[2]))},
+  {k:["project","built","portfolio","made","herbal","farm","dashboard"], a:() => `Projects:\n` + list(P.projects.map(p => p[0] + ": " + p[1] + " [" + p[2].join(", ") + "]"))},
+  {k:["educat","study","studied","degree","college","university","school","cgpa","diploma","marks"], a:() => `Education:\n` + list(P.education.map(e => e[0] + " – " + e[1] + ", " + e[2]))},
+  {k:["certif","aws","cisco","deloitte","forage","course"], a:() => `Certifications:\n` + list(P.certs)},
+  {k:["leader","president","club","hackathon","volunteer","extracurricular","activities","activity"], a:() => `Leadership & activities:\n` + list(P.leadership.map(s => s[0] + ": " + s[1]))},
+  {k:["journey","story","career","history","grew","timeline"], a:() => `${P.first}’s journey:\n` + list(P.journey.map(j => j[0] + " – " + j[1] + ": " + j[2]))},
+  {k:["resume","cv","download"], a:() => `You can download ${P.first}’s resume with the “Download resume” button at the top of this page or in the Contact section.`},
+  {k:["contact","email","reach","connect","linkedin","github","mail","trailblazer","phone"], a:() => `You can email ${P.first} at ${P.email}.` + (liveLinks.length ? "\n" + liveLinks.map(l => l[0] + ": " + l[1]).join("\n") : "")},
+  {k:["available","availability","open to","opportunit","looking","freelance"], a:() => P.availability + ` Email: ${P.email}`},
+  {k:["where","location","live","based","city"], a:() => `${P.first} is based in ${P.location}.`},
+  {k:["thanks","thank","great","awesome","cool","nice"], a:() => `Happy to help! Anything else you’d like to know about ${P.first}?`}
+];
+const SUGGEST = ["Who are you?", "Strengths", "Skills", "Experience", "Projects", "Education", "Resume"];
+function reply(t){
+  t = t.toLowerCase();
+  const words = new Set(t.split(/[^a-z0-9+]+/));
+  let best = null, score = 0;
+  INTENTS.forEach(i => { const s = i.k.reduce((n, w) => n + ((w.length <= 3 ? words.has(w) : t.includes(w)) ? w.length : 0), 0); if (s > score){score = s; best = i;} });
+  return best ? best.a() : `I’m not sure about that one, but I can tell you about ${P.first}’s skills, strengths, experience, projects, education, journey or contact details. Try one of the buttons below.`;
+}
+function add(txt, who){ const d = document.createElement("div"); d.className = "m " + who; d.textContent = txt; $("msgs").appendChild(d); $("msgs").scrollTop = 1e6; }
+function ask(t){ add(t, "me"); setTimeout(() => add(reply(t), "bot"), 350); }
+function send(){ const v = $("q").value.trim(); if (!v) return; $("q").value = ""; ask(v); }
+$("q").addEventListener("keydown", e => { if (e.key === "Enter") send(); });
+$("chHead").innerHTML = `${P.name}’s assistant<small>Ask me anything about ${P.first}</small>`;
+$("chips").innerHTML = SUGGEST.map(s => `<button>${s}</button>`).join("");
+$("chips").addEventListener("click", e => { if (e.target.tagName === "BUTTON") ask(e.target.textContent); });
+let greeted = false;
+function openChat(){ $("chat").classList.toggle("open"); if (!greeted){ greeted = true; add(`Hi! I’m ${P.first}’s assistant. What would you like to know?`, "bot"); } }
+</script>
+</body>
+</html>
