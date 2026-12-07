@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="Sanika Algude">
 <meta property="og:title" content="Sanika Algude | Software Tester">
 <meta property="og:description" content="Testing AI-based web apps at Arcitech AI. B.Tech CSE (Cloud Computing). See my projects, case study and resume, or chat with my assistant.">
-<meta property="og:url" content="https://sanikka-21.github.io/sanikaalgude.github.io/">
-<meta property="og:image" content="https://sanikka-21.github.io/sanikaalgude.github.io/og-image.png">
+<meta property="og:url" content="https://sanikka-21.github.io/">
+<meta property="og:image" content="https://sanikka-21.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sanika Algude | Software Tester">
 <meta name="twitter:description" content="Testing AI-based web apps at Arcitech AI. Projects, case study, resume and an AI assistant.">
-<meta name="twitter:image" content="https://sanikka-21.github.io/sanikaalgude.github.io/og-image.png">
+<meta name="twitter:image" content="https://sanikka-21.github.io/og-image.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -85,6 +85,15 @@ footer{text-align:center;color:var(--mute);font:13px var(--mono);padding:34px;bo
 @media (prefers-reduced-motion:reduce){#mascot svg,.eye,.ant,.wave{animation:none}}
 .card .yr{font:13px var(--mono);color:var(--acc);margin-bottom:4px}
 .cs ul{margin:10px 0 0;padding-left:20px;color:var(--mute);font-size:15px}.cs li{margin:4px 0}
+
+.actions,#cLinks{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 22px;margin:0;line-height:1.2;font-family:inherit;font-size:15px;font-weight:700;vertical-align:middle;-webkit-appearance:none;appearance:none}
+nav{justify-content:flex-start;padding-left:max(22px,calc((100% - 960px)/2 + 22px));padding-right:22px}
+nav a{padding:4px 0;border-bottom:2px solid transparent}
+nav a.active{color:var(--acc);border-bottom-color:var(--acc)}
+a.mail{color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+.copy{font:12.5px var(--mono);background:transparent;color:var(--acc);border:1px solid var(--line);border-radius:8px;padding:3px 10px;cursor:pointer;margin-left:4px}
+.copy:hover{border-color:var(--acc)}
 </style>
 </head>
 <body>
@@ -95,9 +104,9 @@ footer{text-align:center;color:var(--mute);font:13px var(--mono);padding:34px;bo
 <header>
 <h1 id="hName"></h1>
 <p class="lead" id="hTag"></p>
-<a class="btn" href="Sanika_Algude_CV.pdf" download>⬇ Download resume</a>
+<div class="actions"><a class="btn" href="Sanika_Algude_CV.pdf" download>⬇ Download resume</a>
 <a class="btn alt" href="#projects">See my work</a>
-<button class="btn alt" onclick="openChat()">Ask my AI assistant</button>
+<button class="btn alt" onclick="openChat()">Ask my AI assistant</button></div>
 </header>
 <section id="about"><h2>About me</h2><p id="aboutTxt"></p><div id="facts"></div></section>
 <section id="strengths"><h2>Strengths &amp; what I bring</h2><div class="grid" id="strGrid"></div></section>
@@ -209,7 +218,7 @@ $("expTl").innerHTML = tl(P.experience);
 $("eduTl").innerHTML = tl(P.education);
 $("jTl").innerHTML = tl(P.journey);
 const liveLinks = P.links.filter(l => l[1]);
-$("cTxt").textContent = P.availability + " You can email me at " + P.email + ".";
+$("cTxt").innerHTML = `${P.availability} Email me at <a class="mail" href="mailto:${P.email}">${P.email}</a> <button class="copy" id="copyBtn" onclick="copyMail()">Copy</button>`;
 $("cLinks").innerHTML = `<a class="btn" href="mailto:${P.email}">Email me</a><a class="btn alt" href="Sanika_Algude_CV.pdf" download>⬇ Download resume</a>` + liveLinks.map(l => `<a class="btn alt" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("");
 $("foot").textContent = "© " + new Date().getFullYear() + " " + P.name;
 
@@ -275,6 +284,24 @@ document.addEventListener("mousemove", e => {
 setTimeout(() => { if (!$("chat").classList.contains("open")){ $("bubble").textContent = `Hi! I’m ${BOT} 🐞 Ask me anything about ${P.first}!`; $("bubble").style.display = "block"; setTimeout(() => $("bubble").style.display = "none", 9000); } }, 1500);
 let greeted = false;
 function openChat(){ $("bubble").style.display = "none"; $("chat").classList.toggle("open"); if (!greeted){ greeted = true; add(`Hi! I’m ${BOT}, ${P.first}’s assistant 🐞 I hunt bugs and answer questions. What would you like to know?`, "bot"); } }
+
+/* ---------- nav highlight + copy email ---------- */
+(function(){
+  const links = [...document.querySelectorAll("nav a")], secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  function mark(){
+    let cur = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = links.length - 1;
+    links.forEach((a, i) => a.classList.toggle("active", i === cur && window.scrollY > 60));
+    const on = links[cur]; if (on && window.scrollY > 60) on.scrollIntoView({block:"nearest", inline:"center"});
+  }
+  addEventListener("scroll", mark, {passive:true}); mark();
+})();
+async function copyMail(){
+  const b = $("copyBtn");
+  try{ await navigator.clipboard.writeText(P.email); b.textContent = "Copied ✓"; }
+  catch(e){ b.textContent = "Press Ctrl/Cmd+C"; const r = document.createRange(); r.selectNodeContents(document.querySelector("a.mail")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  setTimeout(() => b.textContent = "Copy", 2000);
+}
 </script>
 </body>
 </html>
