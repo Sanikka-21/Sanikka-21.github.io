@@ -3,54 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Your Name – Portfolio</title>
+<title>Sanika Algude – Portfolio</title>
+<meta name="description" content="Sanika Algude, Software Tester at Arcitech AI. Testing AI-based web apps, with full-stack React and Node.js experience. Ask my AI assistant about me.">
+<meta name="theme-color" content="#0a1628">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sanika Algude">
+<meta property="og:title" content="Sanika Algude | Software Tester">
+<meta property="og:description" content="Testing AI-based web apps at Arcitech AI. B.Tech CSE (Cloud Computing). See my projects, case study and resume, or chat with my assistant.">
+<meta property="og:url" content="https://sanikka-21.github.io/sanikaalgude.github.io/">
+<meta property="og:image" content="https://sanikka-21.github.io/sanikaalgude.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sanika Algude | Software Tester">
+<meta name="twitter:description" content="Testing AI-based web apps at Arcitech AI. Projects, case study, resume and an AI assistant.">
+<meta name="twitter:image" content="https://sanikka-21.github.io/sanikaalgude.github.io/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf8f5;--card:#fff;--ink:#1c1b19;--mute:#6b675f;--line:#e6e1d8;--acc:#d9622b;--acc2:#fbe9df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151412;--card:#1f1d1a;--ink:#f1ede6;--mute:#a09a8f;--line:#33302b;--acc:#f08a55;--acc2:#3a2418}}
-:root[data-theme="dark"]{--bg:#151412;--card:#1f1d1a;--ink:#f1ede6;--mute:#a09a8f;--line:#33302b;--acc:#f08a55;--acc2:#3a2418}
+:root{--bg:#0a1628;--bg2:#0d1d36;--card:#10223d;--ink:#e8f1ff;--mute:#8da4c4;--line:#1d3558;--acc:#19e3c8;--acc2:rgba(25,227,200,.12);--on:#06121f;--glow:rgba(25,227,200,.16);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f8fc;--bg2:#e8f0f8;--card:#fff;--ink:#0a1628;--mute:#52688a;--line:#d6e2ee;--acc:#007f73;--acc2:rgba(0,127,115,.1);--on:#fff;--glow:rgba(0,127,115,.12)}}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5;display:flex;gap:18px;padding:12px 20px;overflow-x:auto;white-space:nowrap}
-nav a{color:var(--mute);text-decoration:none;font-size:14px}nav a:hover{color:var(--acc)}
-main{max-width:900px;margin:0 auto;padding:0 20px 120px}
-section{padding:54px 0 10px}
-h1{font-size:clamp(34px,7vw,56px);line-height:1.1;margin:50px 0 12px;letter-spacing:-.02em}
-h2{font-size:26px;margin:0 0 20px;letter-spacing:-.01em}h2::after{content:"";display:block;width:36px;height:3px;background:var(--acc);margin-top:8px;border-radius:2px}
-.lead{font-size:19px;color:var(--mute);max-width:620px}
-.btn{display:inline-block;background:var(--acc);color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:15px;margin:6px 8px 0 0}
-.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mute);font-size:15px}
-.tag{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:99px;padding:3px 11px;font-size:13px;margin:8px 6px 0 0;font-weight:500}
-.bar{margin:0 0 14px}.bar div:first-child{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
-.track{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.fill{height:100%;background:var(--acc);border-radius:6px}
-.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:22px}
-.tl .it{position:relative;margin-bottom:24px}.tl .it::before{content:"";position:absolute;left:-30px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
-.tl .yr{font-size:13px;color:var(--acc);font-weight:600}.tl h3{margin:2px 0;font-size:17px}.tl p{margin:0;color:var(--mute);font-size:15px}
-footer{text-align:center;color:var(--mute);font-size:14px;padding:30px}
-.tl .it p{max-width:680px}
-#certs{margin-top:4px}
-/* chatbot */
-#fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:var(--acc);color:#fff;border:0;font-size:26px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:20}
-#chat{position:fixed;right:18px;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(370px,calc(100vw - 36px));height:min(520px,calc(100% - 140px));background:var(--card);border:1px solid var(--line);border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.28);z-index:20}
+body{margin:0;color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -5%,var(--glow),transparent 60%),radial-gradient(700px 400px at -10% 30%,var(--glow),transparent 60%),var(--bg);background-attachment:fixed;counter-reset:s}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5;display:flex;gap:20px;padding:13px 22px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--mute);text-decoration:none;font:13px var(--mono);transition:color .2s}nav a:hover{color:var(--acc)}
+main{max-width:960px;margin:0 auto;padding:0 22px 120px}
+header{padding:56px 0 24px}
+header::before{content:"> hello_world";font:14px var(--mono);color:var(--acc);display:block;margin-bottom:10px}
+section{padding:64px 0 6px;counter-increment:s}
+h1{font-size:clamp(36px,8vw,64px);line-height:1.08;margin:0 0 16px;letter-spacing:-.03em;background:linear-gradient(95deg,var(--ink) 30%,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:28px;margin:0 0 26px;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
+h2::before{content:"0" counter(s) ".";font:15px var(--mono);color:var(--acc)}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.lead{font-size:19px;color:var(--mute);max-width:640px;margin:0 0 22px}
+.btn{display:inline-block;background:var(--acc);color:var(--on);padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid var(--acc);cursor:pointer;font-size:15px;margin:6px 10px 0 0;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--glow)}
+.btn.alt{background:transparent;color:var(--acc)}
+.btn.alt:hover{background:var(--acc2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 12px 30px var(--glow)}
+.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;background:var(--acc2);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:8px;padding:3px 11px;font:12.5px var(--mono);margin:9px 7px 0 0}
+.tl{border-left:1px solid var(--line);margin-left:6px;padding-left:26px;margin-bottom:18px}
+.tl .it{position:relative;margin-bottom:28px}
+.tl .it::before{content:"";position:absolute;left:-33px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--acc);box-shadow:0 0 0 4px var(--acc2)}
+.tl .yr{font:13px var(--mono);color:var(--acc)}.tl h3{margin:3px 0;font-size:18px}.tl p{margin:0;color:var(--mute);font-size:15px;max-width:700px}
+footer{text-align:center;color:var(--mute);font:13px var(--mono);padding:34px;border-top:1px solid var(--line)}
+#fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:var(--acc);color:var(--on);border:0;font-size:26px;cursor:pointer;box-shadow:0 0 0 6px var(--acc2),0 8px 24px var(--glow);z-index:20}
+#chat{position:fixed;right:18px;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 36px));height:min(540px,calc(100% - 140px));background:var(--bg2);border:1px solid var(--line);border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.4);z-index:20}
 #chat.open{display:flex}
-.ch{background:var(--acc);color:#fff;padding:12px 16px;font-weight:600}.ch small{display:block;font-weight:400;opacity:.9}
+.ch{background:var(--acc);color:var(--on);padding:13px 16px;font-weight:700}.ch small{display:block;font-weight:500;opacity:.8}
 #msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.m{max-width:85%;padding:9px 13px;border-radius:14px;font-size:14.5px;white-space:pre-line;line-height:1.5}
-.m.bot{background:var(--acc2);color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px}
-.m.me{background:var(--acc);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-#chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
-#chips button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:4px 11px;font-size:13px;cursor:pointer}
+.m{max-width:86%;padding:9px 13px;border-radius:14px;font-size:14.5px;white-space:pre-line;line-height:1.5}
+.m.bot{background:var(--card);border:1px solid var(--line);color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px}
+.m.me{background:var(--acc);color:var(--on);align-self:flex-end;border-bottom-right-radius:4px;font-weight:500}
+#chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+#chips button{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:4px 10px;font:12.5px var(--mono);cursor:pointer}
 #chips button:hover{border-color:var(--acc);color:var(--acc)}
 #f{display:flex;border-top:1px solid var(--line)}
 #q{flex:1;border:0;padding:13px;background:transparent;color:var(--ink);font-size:15px;outline:none}
 #f button{border:0;background:transparent;color:var(--acc);font-weight:700;padding:0 16px;cursor:pointer;font-size:15px}
+
+#mascot{position:fixed;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;cursor:pointer;display:flex;flex-direction:column;align-items:flex-end;-webkit-tap-highlight-color:transparent}
+#mascot svg{width:96px;height:auto;overflow:visible;animation:bfloat 3.4s ease-in-out infinite;filter:drop-shadow(0 10px 16px var(--glow));transition:transform .2s}
+#mascot:hover svg{transform:scale(1.08) rotate(-3deg)}
+#bubble{background:var(--card);border:1px solid var(--acc);color:var(--ink);font-size:13.5px;line-height:1.4;padding:9px 13px;border-radius:14px 14px 4px 14px;margin:0 6px 8px 0;max-width:215px;box-shadow:0 8px 24px var(--glow);display:none;animation:bpop .4s ease-out}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+.ant{animation:apulse 1.6s ease-in-out infinite}
+.wave{transform-origin:82px 98px;animation:bwave 2.2s ease-in-out infinite}
+@keyframes bfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes apulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes bwave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-24deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-20deg)}}
+@keyframes bpop{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
+#chat{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important;height:min(520px,calc(100% - 200px))!important}
+.ch{display:flex;align-items:center;gap:10px}.ch svg{width:34px;height:auto;flex:none;background:var(--on);border-radius:10px;padding:3px}
+@media (prefers-reduced-motion:reduce){#mascot svg,.eye,.ant,.wave{animation:none}}
+.card .yr{font:13px var(--mono);color:var(--acc);margin-bottom:4px}
+.cs ul{margin:10px 0 0;padding-left:20px;color:var(--mute);font-size:15px}.cs li{margin:4px 0}
 </style>
 </head>
 <body>
 <nav>
-<a href="#about">About</a><a href="#strengths">Strengths</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#leadership">Leadership</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+<a href="#about">About</a><a href="#strengths">Strengths</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#casestudy">Case study</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#leadership">Leadership</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
 </nav>
 <main>
 <header>
@@ -64,6 +103,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px}
 <section id="strengths"><h2>Strengths &amp; what I bring</h2><div class="grid" id="strGrid"></div></section>
 <section id="skills"><h2>Skills</h2><div class="grid" id="skillGrid"></div></section>
 <section id="experience"><h2>Experience</h2><div class="tl" id="expTl"></div></section>
+<section id="casestudy"><h2>Case study</h2><div id="csBox"></div></section>
 <section id="projects"><h2>Projects</h2><div class="grid" id="projGrid"></div></section>
 <section id="education"><h2>Education &amp; certifications</h2><div class="tl" id="eduTl"></div><div class="card"><h3>Certifications</h3><div id="certs"></div></div></section>
 <section id="leadership"><h2>Leadership &amp; activities</h2><div class="grid" id="leadGrid"></div></section>
@@ -72,7 +112,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px}
 </main>
 <footer id="foot"></footer>
 
-<button id="fab" onclick="openChat()" aria-label="Chat">💬</button>
+<div id="mascot" role="button" tabindex="0" aria-label="Chat with Bugsy, the portfolio assistant" onclick="openChat()" onkeydown="if(event.key==='Enter')openChat()"><div id="bubble"></div><div id="botWrap"></div></div>
 <div id="chat"><div class="ch" id="chHead"></div><div id="msgs"></div><div id="chips"></div>
 <div id="f"><input id="q" placeholder="Ask anything about me…" autocomplete="off"><button onclick="send()">Send</button></div></div>
 
@@ -105,6 +145,19 @@ const P = {
     ["Jan 2026 – Jul 2026", "Software Tester Intern · Arcitech AI, Mumbai", "Executed manual and functional test cases on AI-based web app modules, identifying 500+ bugs and documenting results. Reported and verified fixes with the development team, then progressed to owning module-level testing, leading to a full-time offer."],
     ["Jun 2025 – Nov 2025", "Developer Intern · Erfinden Technologies, Pune", "Built the full React frontend of Digital Herbal Garden (responsive UI, plant search, remedy sections, AI chatbot) and the Node.js backend with MongoDB Atlas for plant data, registrations, chatbot interactions and feedback."]
   ],
+  caseStudy: {
+    title: "Testing AI-based web applications at Arcitech AI",
+    context: "I joined Arcitech AI as a Software Tester Intern (Jan 2026) and now work as a Software Tester (Aug 2026), testing AI-based web applications across 15+ modules. My goal: catch defects before they reach production and make every release more reliable.",
+    steps: [
+      ["Understand the module", "Learn what each feature should do and how users will use it, so I know what “correct” looks like."],
+      ["Design test cases", "Write clear test cases covering normal flows, edge cases and error handling."],
+      ["Execute per release", "Run manual and functional tests on every release and document results."],
+      ["Log defects clearly", "Report bugs in Zoho Projects with steps to reproduce, expected vs actual results and evidence."],
+      ["Verify and regress", "Re-test every fix with the developers, then run regression and usability testing to make sure nothing else broke."],
+      ["Debug with developers", "Use my React and Node.js background to narrow down root causes and speed up fixes."]
+    ],
+    outcomes: ["Identified 500+ bugs as an intern and documented the results.", "Progressed from intern to owning module-level testing.", "Earned a full-time offer and now own testing end to end across 15+ modules.", "Helped cut the number of defects reaching production."]
+  },
   projects: [
     ["Secure Cloud Storage for Farm Data", "Secure farm-data storage on AWS S3, Cognito and API Gateway with IAM role-based access control, plus a React + Amplify dashboard for file upload, preview and download.", ["AWS Cognito", "S3", "API Gateway", "IAM", "Amplify", "React", "Tailwind CSS"]],
     ["Sales Performance Data Analysis Dashboard", "Dashboards tracking monthly growth and regional performance to support business decisions.", ["Python", "Pandas", "NumPy", "Matplotlib", "Excel"]],
@@ -132,11 +185,12 @@ const P = {
   availability: "Open to conversations about software testing and QA roles, and to collaboration on projects.",
   email: "sanikaalgude24@gmail.com",
   /* Paste your real URLs between the quotes. Empty ones stay hidden. */
-  links: [["GitHub", ""], ["LinkedIn", ""], ["Salesforce Trailblazer", ""]]
+  links: [["GitHub", "https://github.com/Sanikka-21"], ["LinkedIn", "https://www.linkedin.com/in/sanika-algude-09bba7250/"], ["Salesforce Trailblazer", "https://www.salesforce.com/trailblazer/sanika-21"]]
 };
 /* ====================================================================================================== */
 
 const $ = id => document.getElementById(id);
+const BOT = "Bugsy";
 const chipsHtml = a => a.map(t => `<span class="tag">${t}</span>`).join("");
 document.title = P.name + " – Portfolio";
 $("hName").textContent = "Hi, I’m " + P.name + ".";
@@ -148,6 +202,8 @@ $("skillGrid").innerHTML = P.skills.map(s => `<div class="card"><h3>${s[0]}</h3>
 $("projGrid").innerHTML = P.projects.map(p => `<div class="card"><h3>${p[0]}</h3><p>${p[1]}</p>${chipsHtml(p[2])}</div>`).join("");
 $("leadGrid").innerHTML = P.leadership.map(s => `<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
 $("certs").innerHTML = chipsHtml(P.certs);
+const c = P.caseStudy;
+$("csBox").innerHTML = `<div class="card cs"><h3>${c.title}</h3><p>${c.context}</p></div><div class="grid" style="margin-top:16px">${c.steps.map((s, i) => `<div class="card"><div class="yr">Step ${i + 1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("")}</div><div class="card cs" style="margin-top:16px"><h3>Outcome</h3><ul>${c.outcomes.map(o => `<li>${o}</li>`).join("")}</ul></div>`;
 const tl = a => a.map(e => `<div class="it"><div class="yr">${e[0]}</div><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join("");
 $("expTl").innerHTML = tl(P.experience);
 $("eduTl").innerHTML = tl(P.education);
@@ -160,10 +216,11 @@ $("foot").textContent = "© " + new Date().getFullYear() + " " + P.name;
 /* ---------- chatbot (runs in the browser, answers come from P) ---------- */
 const list = a => a.map(x => "• " + x).join("\n");
 const INTENTS = [
-  {k:["hi","hello","hey","namaste"], a:() => `Hi! I’m ${P.first}’s assistant. Ask me about her skills, experience, projects, education or how to get in touch.`},
+  {k:["hi","hello","hey","namaste"], a:() => `Hi! I’m ${BOT}, ${P.first}’s assistant. Ask me about her skills, experience, projects, education or how to get in touch.`},
   {k:["who","about","yourself","introduce","tell me about","background","summary"], a:() => `${P.name} is a ${P.role} based in ${P.location}. ${P.about}`},
   {k:["strength","good at","best at","qualit","trait","bring","why hire","why should","hire"], a:() => `${P.first}’s strengths:\n` + list(P.strengths.map(s => s[0] + ": " + s[1])) + `\n\n${P.availability}`},
   {k:["skill","tech","stack","language","tools","framework","testing","ability","capable"], a:() => `Skills:\n` + list(P.skills.map(s => s[0] + ": " + s[1].join(", ")))},
+  {k:["case study","approach","process","how do you test","how you test","methodology","workflow"], a:() => `How ${P.first} tests:\n` + list(P.caseStudy.steps.map((s, i) => (i + 1) + ". " + s[0] + ": " + s[1])) + `\n\nOutcome:\n` + list(P.caseStudy.outcomes)},
   {k:["experience","intern","arcitech","erfinden","company","role","employ","worked"], a:() => `Experience:\n` + list(P.experience.map(e => e[0] + " – " + e[1] + ". " + e[2]))},
   {k:["project","built","portfolio","made","herbal","farm","dashboard"], a:() => `Projects:\n` + list(P.projects.map(p => p[0] + ": " + p[1] + " [" + p[2].join(", ") + "]"))},
   {k:["educat","study","studied","degree","college","university","school","cgpa","diploma","marks"], a:() => `Education:\n` + list(P.education.map(e => e[0] + " – " + e[1] + ", " + e[2]))},
@@ -176,7 +233,7 @@ const INTENTS = [
   {k:["where","location","live","based","city"], a:() => `${P.first} is based in ${P.location}.`},
   {k:["thanks","thank","great","awesome","cool","nice"], a:() => `Happy to help! Anything else you’d like to know about ${P.first}?`}
 ];
-const SUGGEST = ["Who are you?", "Strengths", "Skills", "Experience", "Projects", "Education", "Resume"];
+const SUGGEST = ["Who are you?", "How do you test?", "Skills", "Experience", "Projects", "Education", "Resume"];
 function reply(t){
   t = t.toLowerCase();
   const words = new Set(t.split(/[^a-z0-9+]+/));
@@ -188,11 +245,36 @@ function add(txt, who){ const d = document.createElement("div"); d.className = "
 function ask(t){ add(t, "me"); setTimeout(() => add(reply(t), "bot"), 350); }
 function send(){ const v = $("q").value.trim(); if (!v) return; $("q").value = ""; ask(v); }
 $("q").addEventListener("keydown", e => { if (e.key === "Enter") send(); });
-$("chHead").innerHTML = `${P.name}’s assistant<small>Ask me anything about ${P.first}</small>`;
+$("chHead").innerHTML = botSvg(true) + `<div>${BOT}, ${P.first}’s assistant<small>Ask me anything about ${P.first}</small></div>`;
 $("chips").innerHTML = SUGGEST.map(s => `<button>${s}</button>`).join("");
 $("chips").addEventListener("click", e => { if (e.target.tagName === "BUTTON") ask(e.target.textContent); });
+
+/* ---------- mascot: Bugsy the bug-hunting bot ---------- */
+const botSvg = (mini) => `<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<line x1="60" y1="24" x2="60" y2="11" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/>
+<circle class="ant" cx="60" cy="8" r="6" fill="var(--acc)"/>
+<rect x="12" y="46" width="9" height="22" rx="4.5" fill="var(--acc)"/><rect x="99" y="46" width="9" height="22" rx="4.5" fill="var(--acc)"/>
+<rect x="20" y="24" width="80" height="64" rx="26" fill="var(--acc)"/>
+<rect x="29" y="33" width="62" height="44" rx="18" fill="var(--on)"/>
+<g id="eyes"><ellipse class="eye" cx="46" cy="54" rx="6" ry="8" fill="var(--acc)"/><ellipse class="eye" cx="74" cy="54" rx="6" ry="8" fill="var(--acc)"/></g>
+<path d="M50 66 Q60 74 70 66" fill="none" stroke="var(--acc)" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="38" cy="66" r="3.5" fill="var(--acc)" opacity=".35"/><circle cx="82" cy="66" r="3.5" fill="var(--acc)" opacity=".35"/>
+${mini ? "" : `<rect x="38" y="92" width="44" height="28" rx="13" fill="var(--acc)"/><circle cx="60" cy="106" r="6" fill="var(--on)"/><circle cx="60" cy="106" r="2.5" fill="var(--acc)"/>
+<line x1="40" y1="100" x2="24" y2="108" stroke="var(--acc)" stroke-width="8" stroke-linecap="round"/>
+<circle cx="17" cy="110" r="8" fill="none" stroke="var(--acc)" stroke-width="3.5"/><line x1="11" y1="116" x2="5" y2="123" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/>
+<g class="wave"><line x1="82" y1="98" x2="102" y2="88" stroke="var(--acc)" stroke-width="8" stroke-linecap="round"/></g>
+<rect x="46" y="120" width="10" height="8" rx="4" fill="var(--acc)"/><rect x="64" y="120" width="10" height="8" rx="4" fill="var(--acc)"/>`}
+</svg>`;
+$("botWrap").innerHTML = botSvg(false);
+document.addEventListener("mousemove", e => {
+  const g = document.querySelector("#botWrap #eyes"); if (!g) return;
+  const r = $("botWrap").getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 3);
+  const d = Math.hypot(dx, dy) || 1, k = Math.min(4, d / 60);
+  g.style.transform = `translate(${dx / d * k}px, ${dy / d * k}px)`;
+});
+setTimeout(() => { if (!$("chat").classList.contains("open")){ $("bubble").textContent = `Hi! I’m ${BOT} 🐞 Ask me anything about ${P.first}!`; $("bubble").style.display = "block"; setTimeout(() => $("bubble").style.display = "none", 9000); } }, 1500);
 let greeted = false;
-function openChat(){ $("chat").classList.toggle("open"); if (!greeted){ greeted = true; add(`Hi! I’m ${P.first}’s assistant. What would you like to know?`, "bot"); } }
+function openChat(){ $("bubble").style.display = "none"; $("chat").classList.toggle("open"); if (!greeted){ greeted = true; add(`Hi! I’m ${BOT}, ${P.first}’s assistant 🐞 I hunt bugs and answer questions. What would you like to know?`, "bot"); } }
 </script>
 </body>
 </html>
